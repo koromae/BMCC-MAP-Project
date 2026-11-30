@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}
+BMCC MAP (Mentorship Accessibility Platform)
+{% endblock %}
+{% block content %}
+    <h1>BMCC MAP</h1>
+    <p>  Mentorship Accessibility Platform </p>
+<img src="{{ url_for('static', filename='logo-icon.png') }}" alt="BMCC MAP logo" height="200">
+<!-- <h1> BMCC MAP </h1>
+    <p>Mentorship Accessibility Platform</p>  -->
+ {% if not session.accountID %} 
+    <p>Connecting BMCC freshmen with sophomores and alumni who've already walked the same path. Get guidance on classes, scholarships, transfer plans, and campus resources from students who know BMCC firsthand.</p>
+    (Signup / Login )
+{% else %}
+    <p>Welcome! Ready to make connection? </p>
+{% endif %}
+{% endblock %}
+
