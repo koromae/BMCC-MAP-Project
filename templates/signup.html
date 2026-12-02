@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+{% block title %} 
+Sign Up - BMCC MAP 
+{% endblock %}
+{% block content %}
+    <h1>BMCC MAP</h1>
+    <p>  Mentorship Accessibility Platform </p>
+<img src="{{ url_for('static', filename='logo-icon.png') }}" alt="BMCC MAP logo" height="200">
+    <h2>Create your account</h2>
+    <form method="POST" action="{{ url_for('signup') }}">
+            <h3>Please fill in your information:</h3>
+
+            <label for="fName">First Name</label><br>
+            <input type="text" id="fName" name="fName" required><br>
+
+            <label for ="lName">Last Name</label><br>
+            <input type="text" id="lName" name="lName" required><br>
+
+            <label for="email">Email</label><br>
+            <input type="email" id="email" name="email" required><br>
+
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password" required><br>
+
+            <label for ="about">About You</label><br>
+            <textarea id="about" name="about" rows="4"></textarea><br>
+            
+            <input type="submit" value="Create account">
+        </form>
+{% endblock %}
