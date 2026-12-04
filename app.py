@@ -30,12 +30,17 @@ def signup():
 
         hashed = generate_password_hash(password)
         conn=get_database()
-        conn.execute("INSERT INTO ACCOUNT (email, fName, lName, about, password) VALUES (?,?,?,?, ?)",(email, fName, lName, about, hashed))
-        conn.commit()
-        conn.close()
-        return redirect(url_for("home"))
 
-    return render_template("signup.html")
+        try: 
+            conn.execute("INSERT INTO ACCOUNT (email, fName, lName, about, password) VALUES (?,?,?,?, ?)",(email, fName, lName, about, hashed))
+            conn.commit()
+            return redirect(url_for("home"))
+
+        except sqlite3.IntegrityError:
+            conn.close()
+        
+
+    return render_template("signup.html", error="An account with this email already exists.")
 
 
 
