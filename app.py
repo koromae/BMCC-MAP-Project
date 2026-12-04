@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, session, request, redirect, url_for
+from flask import Flask, render_template, request, session, redirect, url_for
 from werkzeug.security import generate_password_hash
 import sqlite3
 
@@ -10,14 +10,14 @@ def get_database():
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
-#hompe page route
+# home page route
 
 @app.route("/")
 def home():
     return render_template("home.html")
 
 
-#sign up page route
+# sign up page route
 
 @app.route("/signup", methods=["GET", "POST"])
 def signup():
@@ -29,26 +29,21 @@ def signup():
         about = request.form["about"]
 
         hashed = generate_password_hash(password)
-        conn=get_database()
+        conn = get_database()
 
-        try: 
-            conn.execute("INSERT INTO ACCOUNT (email, fName, lName, about, password) VALUES (?,?,?,?, ?)",(email, fName, lName, about, hashed))
+        try:
+            conn.execute("INSERT INTO ACCOUNT (email, fName, lName, about, password) VALUES (?, ?, ?, ?, ?)",
+                         (email, fName, lName, about, hashed))
             conn.commit()
+            conn.close()
             return redirect(url_for("home"))
 
         except sqlite3.IntegrityError:
             conn.close()
-        
+            return render_template("signup.html", error="An account with this email already exists.")
 
-    return render_template("signup.html", error="An account with this email already exists.")
-
-
-
-if __name__ == "__main__":  
-    app.run (debug= True)
+    return render_template("signup.html")
 
 
-
-
-
-
+if __name__ == "__main__":
+    app.run(debug=True)
