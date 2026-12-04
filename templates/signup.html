@@ -7,6 +7,9 @@ Sign Up - BMCC MAP
     <p>  Mentorship Accessibility Platform </p>
 <img src="{{ url_for('static', filename='logo-icon.png') }}" alt="BMCC MAP logo" height="200">
     <h2>Create your account</h2>
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
     <form method="POST" action="{{ url_for('signup') }}">
             <h3>Please fill in your information:</h3>
 
