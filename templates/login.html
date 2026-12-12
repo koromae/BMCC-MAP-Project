@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block title %} 
+Log In - BMCC MAP 
+{% endblock %}
+{% block content %}
+    <h1>BMCC MAP</h1>
+    <p> Mentorship Accessibility Platform </p>
+    <img src="{{ url_for('static', filename='logo-icon.png') }}" alt="BMCC MAP logo" height="200">
+    
+    <h2>Log in to your account</h2>
+
+    {% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+    <form method="POST" action="{{ url_for('login') }}">
+        <h3>Please enter your credentials:</h3>
+
+        <label for="email">Email</label><br>
+        <input type="email" id="email" name="email" required><br>
+
+        <label for="password">Password</label><br>
+        <input type="password" id="password" name="password" required><br>
+        <br>
+        
+        <input type="submit" value="Log In">
+    </form>
+{% endblock %}

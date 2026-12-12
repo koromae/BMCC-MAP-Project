@@ -1,5 +1,7 @@
-from flask import Flask, render_template, request, session, request, redirect, url_for
-from werkzeug.security import generate_password_hash
+from flask import Flask, render_template, request, session, redirect, url_for
+from werkzeug.security import generate_password_hash, check_password_hash
+import sqlite3
+
 import sqlite3
 
 app = Flask(__name__)
@@ -37,6 +39,26 @@ def signup():
 
     return render_template("signup.html")
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        email = request.form['email']
+        password = request.form['password']
+
+        conn = get_database()
+        user = conn.execute(
+            "SELECT accountID, password FROM ACCOUNT WHERE email = ?",
+            (email,)
+        ).fetchone()
+        conn.close()
+
+        if user and check_password_hash(user[1], password):
+            session['accountID'] = user[0]
+            return redirect(url_for('home'))
+        else:
+            return render_template('login.html', error="Invalid email or password.")
+
+    return render_template('login.html')
 
 
 if __name__ == "__main__":  
